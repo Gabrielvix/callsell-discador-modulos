@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module>
+  <menulist>
+    <menuitem menuid="pbxconfig" desc="PBX" parent="" module="no" link="" order="5"></menuitem>
+    <menuitem menuid="control_panel" desc="Call Monitoring" parent="pbxconfig" module="yes" link="" order="8">
+      <permissions>
+        <group id="1" name="administrator" desc="total access"></group>
+        <group id="2" name="supervisor" desc="supervisor"></group>
+      </permissions>
+      <privilege name="viewany" desc="View all extensions, queues and trunks without ACL filter">
+        <grant2group name="administrator" />
+      </privilege>
+    </menuitem>
+  </menulist>
+</module>

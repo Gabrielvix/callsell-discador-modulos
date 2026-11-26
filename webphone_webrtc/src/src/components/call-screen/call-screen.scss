@@ -1,0 +1,227 @@
+.call-container {
+  width: 300px;
+  height: 542px;
+  background-color: #fbfbff;
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+  border-radius: 20px;
+  padding: 30px 20px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+
+  .call-top {
+    .avatar {
+      border-radius: 50%;
+      background-color: #ddd;
+      width: 80px;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: auto;
+
+      .person-icon {
+        font-size: 48px;
+        color: #888;
+      }
+    }
+
+    .phone-number {
+      font-size: 22px;
+      color: #555;
+      letter-spacing: 1px;
+      font-weight: 600;
+      margin: 8px 0 2px;
+    }
+
+    .status {
+      color: #999;
+      letter-spacing: 1px;
+      display: block;
+      text-align: center;
+    }
+
+    .incoming-status {
+      color: #1f4e8f;
+      font-weight: 700;
+    }
+  }
+
+  .keypad {
+    width: 180px;
+    position: relative;
+    .number-keyboard {
+      margin-top: 8px;
+      margin-bottom: 8px;
+      .item {
+        margin-bottom: 10px;
+        .number-item {
+          width: 46px;
+          height: 46px;
+        }
+      }
+    }
+    .phone-number {
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      min-height: 28px;
+    }
+
+    .close-icon {
+      position: absolute;
+      top: 0;
+      right: 0;
+      font-size: 24px;
+      cursor: pointer;
+      color: darkred;
+    }
+  }
+
+  .call-bottom {
+    .incoming-actions {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+
+      .answer-btn,
+      .reject-btn {
+        width: 96px;
+        height: 38px;
+        border-radius: 8px;
+        border: none;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .answer-btn {
+        background: #30b353;
+        color: #fff;
+        animation: incomingAnswerPulse 1.1s ease-in-out infinite;
+      }
+
+      .reject-btn {
+        background: #e04e4e;
+        color: #fff;
+      }
+    }
+
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 20px;
+
+      .actions-item {
+        margin: 0 20px;
+        cursor: pointer;
+        transition: all ease-in-out 0.3s;
+        border-radius: 50%;
+        width: 36px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        &:hover {
+          background-color: rgba(0, 0, 0, 0.05);
+        }
+
+        .actions-icon {
+          font-size: 24px;
+        }
+        &.active {
+          background-color: rgba(0, 0, 0, 0.05);
+          box-shadow: 0 0 4px 2px rgba($color: #000000, $alpha: 0.25);
+        }
+        &.transfer {
+          font-size: 12px;
+          font-weight: 700;
+          color: #1f4e8f;
+          border: 1px solid #d5dff0;
+        }
+      }
+    }
+
+    .transfer-box {
+      width: 210px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+
+      input {
+        height: 34px;
+        border: 1px solid #cad4e3;
+        border-radius: 6px;
+        padding: 0 8px;
+      }
+
+      .transfer-actions {
+        display: flex;
+        gap: 8px;
+      }
+
+      .transfer-submit,
+      .transfer-cancel {
+        flex: 1;
+        height: 32px;
+        border-radius: 6px;
+        border: 1px solid #cad4e3;
+        cursor: pointer;
+      }
+
+      .transfer-submit {
+        background: #1f4e8f;
+        color: #fff;
+      }
+
+      .transfer-cancel {
+        background: #fff;
+        color: #344765;
+      }
+
+      .transfer-message {
+        font-size: 12px;
+        color: #344765;
+      }
+    }
+
+    .cancel {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: none;
+      background-color: #ff5353;
+      color: #fbfbff;
+      font-size: 32px;
+      justify-self: flex-end;
+      margin: auto;
+      cursor: pointer;
+      box-shadow: 0 0 6px 8px rgba($color: #000000, $alpha: 0.05);
+      transition: all ease-in-out 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      &:hover {
+        transform: scale3d(1.05, 1.05, 1);
+      }
+    }
+  }
+}
+
+@keyframes incomingAnswerPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(48, 179, 83, 0.45);
+    transform: scale(1);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(48, 179, 83, 0);
+    transform: scale(1.03);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(48, 179, 83, 0);
+    transform: scale(1);
+  }
+}

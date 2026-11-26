@@ -1,0 +1,98 @@
+import "./App.scss";
+import Home from "./components/home/Home";
+import CallScreen from "./components/call-screen/CallScreen";
+import HistoryScreen from "./components/history-screen/HistoryScreen";
+import useJssip from "./hooks/useJssip";
+import { useEffect, useState } from "react";
+
+function App() {
+  const [
+    seconds,
+    minutes,
+    status,
+    phoneNumber,
+    setPhoneNumber,
+    handleCall,
+    session,
+    speakerOff,
+    setSpeakerOff,
+    isRunning,
+    audioRef,
+    audioInputs,
+    audioOutputs,
+    selectedInput,
+    setSelectedInput,
+    selectedOutput,
+    setSelectedOutput,
+    requestAudioPermission,
+    audioPermissionStatus,
+    audioPermissionMessage,
+    transferCall,
+    transferMessage,
+    answerIncomingCall,
+    rejectIncomingCall,
+    autoAnswerEnabled,
+    setAutoAnswerEnabled,
+  ] = useJssip();
+  const [seeLogs, setSeeLogs] = useState(false);
+
+  const secondTime = seconds < 10 ? `0${seconds}` : `${seconds}`;
+  const minuteTime = minutes < 10 ? `0${minutes}` : `${minutes}`;
+
+  useEffect(() => {
+    if (!window.parent || window.parent === window) return;
+
+    window.parent.postMessage(
+      {
+        type: "webphone-status",
+        status,
+        phoneNumber,
+      },
+      window.location.origin
+    );
+  }, [status, phoneNumber]);
+
+  return (
+    <div className="App">
+      {seeLogs ? (
+        <HistoryScreen setSeeLogs={setSeeLogs} />
+      ) : status !== "calling" && status !== "incoming" ? (
+        <Home
+          phoneNumber={phoneNumber}
+          setPhoneNumber={setPhoneNumber}
+          handleCall={handleCall}
+          setSeeLogs={setSeeLogs}
+          audioInputs={audioInputs}
+          audioOutputs={audioOutputs}
+          selectedInput={selectedInput}
+          setSelectedInput={setSelectedInput}
+          selectedOutput={selectedOutput}
+          setSelectedOutput={setSelectedOutput}
+          requestAudioPermission={requestAudioPermission}
+          audioPermissionStatus={audioPermissionStatus}
+          audioPermissionMessage={audioPermissionMessage}
+          autoAnswerEnabled={autoAnswerEnabled}
+          setAutoAnswerEnabled={setAutoAnswerEnabled}
+        />
+      ) : (
+        <CallScreen
+          phoneNumber={phoneNumber}
+          session={session}
+          speakerOff={speakerOff}
+          setSpeakerOff={setSpeakerOff}
+          seconds={secondTime}
+          minutes={minuteTime}
+          isRunning={isRunning}
+          transferCall={transferCall}
+          transferMessage={transferMessage}
+          isIncoming={status === "incoming"}
+          answerIncomingCall={answerIncomingCall}
+          rejectIncomingCall={rejectIncomingCall}
+        />
+      )}
+      <audio ref={audioRef} autoPlay hidden={true} muted={speakerOff} />
+    </div>
+  );
+}
+
+export default App;

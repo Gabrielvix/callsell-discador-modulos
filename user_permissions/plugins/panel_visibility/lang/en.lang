@@ -1,0 +1,19 @@
+<?php
+global $arrLangModule;
+$arrLangModule = array_merge($arrLangModule, array(
+    'Panel and reports visibility' => 'Panel and reports visibility',
+    'Select which extensions and queues this user can see in the operator panel, call recordings and CDR reports. If nothing is selected, only the user own extension will be used when configured.' => 'Select which extensions, queues and trunks this user can see in the operator panel, call recordings and CDR reports. If nothing is selected, only the user own extension will be used when configured.',
+    'Panel visibility' => 'Panel visibility',
+    'Administrator (all resources)' => 'Administrator (all resources)',
+    'Own extension only (%s)' => 'Own extension only (%s)',
+    'No resources configured' => 'No resources configured',
+    'extensions' => 'extensions',
+    'queues' => 'queues',
+    'trunks' => 'trunks',
+    'Trunks' => 'Trunks',
+    'Extensions' => 'Extensions',
+    'Queues' => 'Queues',
+    'Search' => 'Search',
+    'Select all' => 'Select all',
+    'Select none' => 'Select none',
+));

@@ -1,0 +1,67 @@
+<?php
+global $arrLangModule;
+$arrLangModule = array_merge(isset($arrLangModule) ? $arrLangModule : array(), array(
+    "Contacts processed: %d inserted, %d duplicates skipped, %d invalid, %d file duplicates" =>
+        "Contatos processados: %d inseridos, %d duplicados ignorados, %d inválidos, %d duplicados no arquivo.",
+    "Removed %d previous contacts. Campaign reactivated." =>
+        "Removidos %d contatos anteriores. Campanha reativada.",
+    "Enable AMD (human detection before agent)" =>
+        "Ativar AMD (detectar humano antes do agente)",
+    "Step 1: Upload file" => "Passo 1: Enviar arquivo",
+    "Step 2: Map columns" => "Passo 2: Mapear colunas",
+    "Step 3: Confirm import" => "Passo 3: Confirmar importação",
+    "Spreadsheet file" => "Arquivo da planilha",
+    "First row is header" => "Primeira linha é cabeçalho",
+    "Phone column" => "Coluna do telefone",
+    "Ignore" => "Ignorar",
+    "Extra field for agent" => "Campo extra para o agente",
+    "Preview" => "Visualizar",
+    "Validate" => "Validar",
+    "Import contacts" => "Importar contatos",
+    "Back" => "Voltar",
+    "Phone (required)" => "Telefone (obrigatório)",
+    "CNPJ (required)" => "CNPJ (obrigatório)",
+    "CNPJ column mapping is required" => "É obrigatório mapear a coluna de CNPJ",
+    "Contact name" => "Nome do contato",
+    "Column" => "Coluna",
+    "Field" => "Campo",
+    "Upload session expired, please upload again" => "Sessão de upload expirou, envie o arquivo novamente",
+    "Phone column mapping is required" => "É obrigatório mapear a coluna de telefone",
+    "Failed to store uploaded file" => "Falha ao armazenar arquivo enviado",
+    "Unsupported file format" => "Formato de arquivo não suportado",
+    "XLS format not supported, please save as XLSX or CSV" => "Formato XLS não suportado, salve como XLSX ou CSV",
+    "XLSX requires unzip utility on server" => "XLSX requer o utilitário unzip no servidor",
+    "File is empty" => "Arquivo vazio",
+    "Cannot read file" => "Não foi possível ler o arquivo",
+    "Name" => "Nome",
+    "Contact name" => "Nome do contato",
+    "Add 0 for long distance" =>
+        "Adicionar 0 na frente para DDD diferente do local",
+    "Local area code (DDD)" => "DDD local da tronco",
+    "Long distance prefix hint" =>
+        "Opcional: marque somente se a operadora exige 0 antes do DDD em chamadas fora da área local (ex.: 021... para Rio). Números do DDD local não são alterados.",
+    "Long distance optional note" =>
+        "Opcional — deixe desmarcado se a tronco não exige 0 de longa distância.",
+    "Dial preview" => "Prévia dos números para discagem",
+    "Dial preview hint" =>
+        "Com a opção marcada, a coluna de telefone mostra o número original e, quando aplicável, o formato que será importado (ex.: 21999… → 021999…).",
+    "Replace all campaign contacts" =>
+        "Substituição total ao importar",
+    "Replace contacts hint" =>
+        "ao confirmar a importação, todos os contatos e histórico de discagem desta campanha são apagados e substituídos pela planilha. A campanha é reativada automaticamente.",
+    "Failed to clear campaign contacts" => "Falha ao limpar contatos da campanha",
+    "dialable" => "discáveis",
+    "Select one or more trunks. Each retry will use the next trunk in order. Leave empty to use dialplan routing." =>
+        "Selecione um ou mais troncos. A cada tentativa de discagem o sistema alterna para o próximo tronco da lista. Deixe vazio para usar o plano de discagem.",
+    "Class of Service (outbound)" => "Classe de serviço (saída)",
+    "(Use from-internal — default outbound routes)" => "(Usar from-internal — rotas de saída padrão)",
+    "Class of Service for outbound routing (prefixes and routes). Used when trunks are empty or as dialplan context for outbound leg." =>
+        "Classe de serviço para roteamento de saída (prefixos e rotas). Quando selecionada, o discador usa o plano de discagem dessa classe e ignora os troncos listados na campanha.",
+    "Manage Class of Service" => "Gerenciar classes de serviço",
+    "Max calls per trunk" => "Máx. chamadas por tronco",
+    "Max calls per trunk must be between 1 and 50" => "Máx. chamadas por tronco deve ser entre 1 e 50",
+    "Maximum simultaneous calls allowed on the same trunk (1 to 50)." =>
+        "Quantidade máxima de chamadas simultâneas no mesmo tronco (1 a 50).",
+    "Invalid Class of Service context" => "Contexto de classe de serviço inválido",
+));
+?>

@@ -1,0 +1,184 @@
+.mobile-container {
+  width: 300px;
+  height: 542px;
+  background-color: #fbfbff;
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+  border-radius: 20px;
+  padding: 20px;
+  position: relative;
+
+  .input-wrapper {
+    display: flex;
+    .phone-number-input {
+      border: none;
+      outline: none;
+      height: 40px;
+      font-size: 25px;
+      width: 100%;
+      background-color: #fbfbff;
+      margin: 20px 0;
+      overflow-x: auto;
+      overflow-y: hidden;
+      white-space: nowrap;
+      scrollbar-width: thin;
+
+      &::placeholder {
+        font-size: 24px;
+      }
+    }
+
+    .delete-btn {
+      cursor: pointer;
+      margin: 20px 0;
+      display: flex;
+      align-items: center;
+
+      .delete-icon {
+        font-size: 28px;
+        color: darkred;
+      }
+    }
+  }
+
+  .call-btn {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    border: none;
+    background-color: #5fdd5a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: auto;
+    margin-bottom: 20px;
+    cursor: pointer;
+    box-shadow: 0 0 6px 8px rgba($color: #000000, $alpha: 0.05);
+    transition: all ease-in-out 0.2s;
+
+    &:hover {
+      transform: scale3d(1.1, 1.1, 1);
+    }
+
+    .call-icon {
+      color: white;
+      font-size: 26px;
+    }
+  }
+
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    .logo {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #00008b;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+
+      .history-btn,
+      .settings-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        font-size: 20px;
+        border-radius: 50%;
+        transition: all ease-in-out 0.3s;
+        cursor: pointer;
+
+        &:hover {
+          background-color: #e8e8fc;
+          box-shadow: 0 0 4px rgba($color: #000000, $alpha: 0.25);
+        }
+      }
+
+      .history-btn {
+        color: #ffb40b;
+      }
+
+      .settings-btn {
+        color: #204f96;
+      }
+    }
+  }
+
+  .audio-modal-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+
+    .audio-modal {
+      width: 92%;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+
+      h3 {
+        font-size: 16px;
+        color: #1d2e4a;
+      }
+
+      label {
+        font-size: 12px;
+        color: #3a4b67;
+      }
+
+      select,
+      .permission-btn,
+      .close-modal-btn {
+        height: 34px;
+        border-radius: 6px;
+        border: 1px solid #cad4e3;
+        padding: 0 8px;
+        font-size: 13px;
+      }
+
+      .permission-btn {
+        background: #edf5ff;
+        color: #204f96;
+        cursor: pointer;
+      }
+
+      .close-modal-btn {
+        background: #204f96;
+        color: #fff;
+        cursor: pointer;
+      }
+
+      .audio-message {
+        font-size: 12px;
+        color: #3a4b67;
+      }
+
+      .toggle-label {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 12px;
+        color: #3a4b67;
+        margin-top: 4px;
+
+        input[type="checkbox"] {
+          width: 18px;
+          height: 18px;
+          cursor: pointer;
+        }
+      }
+    }
+  }
+}

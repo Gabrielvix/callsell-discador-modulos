@@ -1,0 +1,11 @@
+*.bak
+*.bak.*
+*.swp
+*~
+.DS_Store
+*.log
+*.pid
+**/tmp/uploads/*
+!**/tmp/uploads/.gitkeep
+node_modules/
+src/node_modules/

@@ -1,0 +1,17 @@
+<?php
+global $arrLangModule;
+$arrLangModule = array_merge(isset($arrLangModule) ? $arrLangModule : array(), array(
+    "Step 1: Upload file" => "Step 1: Upload file",
+    "Step 2: Map columns" => "Step 2: Map columns",
+    "Step 3: Confirm import" => "Step 3: Confirm import",
+    "Add 0 for long distance" => "Add leading 0 for non-local area codes",
+    "Local area code (DDD)" => "Local area code (DDD)",
+    "Long distance prefix hint" =>
+        "Optional: enable only if your carrier requires a leading 0 before the area code for long-distance calls. Local numbers are not changed.",
+    "Long distance optional note" =>
+        "Optional — leave unchecked if your trunk does not require a long-distance prefix.",
+    "Dial preview" => "Dial number preview",
+    "Dial preview hint" =>
+        "When enabled, the phone column shows the original value and the imported format when a prefix applies (e.g. 21999… → 021999…).",
+));
+?>
