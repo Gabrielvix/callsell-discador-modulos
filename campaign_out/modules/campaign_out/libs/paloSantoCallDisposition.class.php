@@ -573,8 +573,19 @@ function campaign_out_ensure_disposition_schema_pdo(PDO $conn)
         array('calls', 'disposition_note', "ALTER TABLE `calls` ADD COLUMN `disposition_note` TEXT NULL"),
         array('calls', 'disposition_at', "ALTER TABLE `calls` ADD COLUMN `disposition_at` DATETIME NULL DEFAULT NULL"),
         array('calls', 'disposition_agent', "ALTER TABLE `calls` ADD COLUMN `disposition_agent` VARCHAR(64) NULL DEFAULT NULL"),
+        array('call_entry', 'disposition_code', "ALTER TABLE `call_entry` ADD COLUMN `disposition_code` VARCHAR(32) NULL DEFAULT NULL"),
+        array('call_entry', 'disposition_note', "ALTER TABLE `call_entry` ADD COLUMN `disposition_note` TEXT NULL"),
+        array('call_entry', 'disposition_at', "ALTER TABLE `call_entry` ADD COLUMN `disposition_at` DATETIME NULL DEFAULT NULL"),
+        array('call_entry', 'disposition_agent', "ALTER TABLE `call_entry` ADD COLUMN `disposition_agent` VARCHAR(64) NULL DEFAULT NULL"),
         array('campaign', 'enable_amd', "ALTER TABLE `campaign` ADD COLUMN `enable_amd` TINYINT(1) UNSIGNED NOT NULL DEFAULT 0"),
     ) as $spec) {
+        // call_entry pode não existir em instalações mínimas
+        if ($spec[0] === 'call_entry') {
+            $chk = $conn->query("SHOW TABLES LIKE 'call_entry'");
+            if (!$chk || !$chk->fetch()) {
+                continue;
+            }
+        }
         $ensure($spec[0], $spec[1], $spec[2]);
     }
 
@@ -632,8 +643,18 @@ function campaign_out_ensure_disposition_schema_mysqli(mysqli $conn)
         array('calls', 'disposition_note', "ALTER TABLE `calls` ADD COLUMN `disposition_note` TEXT NULL"),
         array('calls', 'disposition_at', "ALTER TABLE `calls` ADD COLUMN `disposition_at` DATETIME NULL DEFAULT NULL"),
         array('calls', 'disposition_agent', "ALTER TABLE `calls` ADD COLUMN `disposition_agent` VARCHAR(64) NULL DEFAULT NULL"),
+        array('call_entry', 'disposition_code', "ALTER TABLE `call_entry` ADD COLUMN `disposition_code` VARCHAR(32) NULL DEFAULT NULL"),
+        array('call_entry', 'disposition_note', "ALTER TABLE `call_entry` ADD COLUMN `disposition_note` TEXT NULL"),
+        array('call_entry', 'disposition_at', "ALTER TABLE `call_entry` ADD COLUMN `disposition_at` DATETIME NULL DEFAULT NULL"),
+        array('call_entry', 'disposition_agent', "ALTER TABLE `call_entry` ADD COLUMN `disposition_agent` VARCHAR(64) NULL DEFAULT NULL"),
         array('campaign', 'enable_amd', "ALTER TABLE `campaign` ADD COLUMN `enable_amd` TINYINT(1) UNSIGNED NOT NULL DEFAULT 0"),
     ) as $spec) {
+        if ($spec[0] === 'call_entry') {
+            $chk = $conn->query("SHOW TABLES LIKE 'call_entry'");
+            if (!$chk || $chk->num_rows === 0) {
+                continue;
+            }
+        }
         $ensure($spec[0], $spec[1], $spec[2]);
     }
 
