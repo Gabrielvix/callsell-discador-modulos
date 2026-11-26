@@ -1,58 +1,60 @@
 # Campanha de saída + tabulação + upload de planilha
 
-Módulo `campaign_out` customizado Callsell:
+Módulo **independente** `campaign_out`. Não instala dialer nem webphone — faça isso à parte se precisar.
 
-- Upload de planilha (XLSX/CSV) com wizard prático
+## O que inclui
+
+- Upload de planilha (XLSX/CSV) com wizard
 - Deduplicação de telefone na carga
-- Tabulação (`call_disposition`) no console do agente
-- Campos de campanha: `retry_after_seconds`, `pause_if_no_available_agent`, AMD
-- Script `campaign_agent_guard.php` (pausa/retoma campanha sem agente)
+- Tabulação (`call_disposition`)
+- Campos: `retry_after_seconds`, `pause_if_no_available_agent`, AMD, roteamento
+- Script `campaign_agent_guard.php`
 
-## Dependências
-
-- Banco MySQL `call_center`
-- Módulo `agent_console` (tabulação no painel) — ideal instalar também `webphone_webrtc/`
-- Discador atualizado — instalar `dialer/` depois deste pacote
-
-## Instalação
+## Instalação (só este módulo)
 
 ```bash
 cd /usr/src/callsell-modulos/campaign_out
 chmod +x install.sh
-./install.sh
+./install.sh                 # arquivos + schema MySQL (seguro)
+./install.sh --with-cron     # + cron do agent guard (recomendado com autodial)
+./install.sh --with-amd      # + dialplan genérico [campaign-amd]
+./install.sh --all-extras    # cron + amd
 ```
 
-O instalador:
+### O que o install faz por padrão
 
 1. Backup do módulo atual
-2. Copia `modules/campaign_out`
-3. Garante `tmp/uploads` gravável
-4. Sugere cron do agent guard
+2. Copia `modules/campaign_out` (preserva uploads se houver)
+3. Aplica schema idempotente em `call_center`:
+   - tabelas `call_disposition`, `campaign_trunk`
+   - colunas em `campaign`, `calls`, `call_entry`
 
-## Cron recomendado
+### O que NÃO faz (a menos que peça)
 
-```cron
-* * * * * /usr/bin/php /var/www/html/modules/campaign_out/bin/campaign_agent_guard.php >/dev/null 2>&1
-```
+- Não cria cron (use `--with-cron`)
+- Não altera `extensions_custom.conf` (use `--with-amd`)
+- Não toca em `/opt/issabel/dialer`
+- Não substitui `agent_console`
 
-## Depois de instalar
+## Dependências opcionais
 
-1. Call Center → Outgoing Campaigns
-2. Crie/edite campanha e use **Load Contacts** (Spreadsheet)
-3. No Agent Console, classifique a ligação (tabulação)
-4. Instale `../dialer` para o autodial respeitar retry/pausa
+| Necessidade | Instale também |
+|-------------|----------------|
+| Autodial com retry/pausa | `../dialer` |
+| Softphone + UI de tabulação no agente | `../webphone_webrtc` |
+
+## AMD
+
+Arquivo: `setup/dialplan/campaign_amd.conf`  
+Com `--with-amd`, injeta bloco marcado `[campaign-amd]` sem apagar contextos AMD custom (ex.: `campaign-amd-vendas`).  
+Na campanha, campo **Context** = `campaign-amd` (e áudio `custom/alo`).
 
 ## Estrutura
 
 ```
 campaign_out/
 ├── install.sh
-├── VERSION
-├── README.md
+├── setup/sql/01_call_center_schema.sql
+├── setup/dialplan/campaign_amd.conf
 └── modules/campaign_out/
-    ├── uploaders/Spreadsheet/   # wizard de planilha
-    ├── uploaders/CSV/
-    ├── libs/paloSantoCallDisposition.class.php
-    ├── bin/campaign_agent_guard.php
-    └── IMPLEMENTACAO_MELHORIAS_CAMPANHA.md
 ```

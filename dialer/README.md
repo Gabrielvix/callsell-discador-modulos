@@ -1,3 +1,5 @@
+> Módulo **independente**: instale só se o cliente for usar. Não depende de `install-all.sh`.
+
 # Ajustes do discador (Callsell)
 
 Fontes PHP do discador Issabel Call Center em `/opt/issabel/dialer`, com suporte a:

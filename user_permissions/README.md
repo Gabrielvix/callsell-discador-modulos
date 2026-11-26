@@ -1,3 +1,5 @@
+> Módulo **independente**: instale só se o cliente for usar. Não depende de `install-all.sh`.
+
 # Permissões por usuário (ACL de painel/relatórios)
 
 Controle de visibilidade por usuário Issabel:

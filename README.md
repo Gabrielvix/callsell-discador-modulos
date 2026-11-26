@@ -1,49 +1,75 @@
 # callsell-discador-modulos
 
+Pacote dos ajustes Issabel 5 Callsell para replicar em outros servidores via Git.
 
-Pacote dos ajustes deste servidor para replicar em outros Issabel 5 via Git.
+## Instalação modular (recomendado)
 
-Cada pasta tem **instalador e README próprios**. Em um servidor novo, clone e rode na ordem abaixo.
+Cada pasta é **independente**. Instale só o que o cliente vai usar — evita mexer em discador/webphone/painel sem necessidade.
 
-## Ordem recomendada
+| Pasta | Quando instalar | Cuidados |
+|--------|------------------|----------|
+| [`user_permissions/`](user_permissions/) | Precisa filtrar ramais/filas/CDR por usuário | Patches em `monitoring` e `cdrreport` |
+| [`call_monitoring/`](call_monitoring/) | Painel operador + ChanSpy | Inclui plugin de visibilidade + dialplan `#777/#770` |
+| [`campaign_out/`](campaign_out/) | Campanha saída, tabulação, upload planilha | Schema MySQL idempotente; cron/AMD são **opt-in** |
+| [`dialer/`](dialer/) | Autodial com retry/pausa sem agente | Preserva `dialerd.conf`; reinicia discador |
+| [`webphone_webrtc/`](webphone_webrtc/) | Softphone no Agent Console | Substitui `agent_console`; exige HTTPS + WSS |
 
-| # | Pasta | O que entrega |
-|---|--------|----------------|
-| 1 | [`user_permissions/`](user_permissions/) | ACL por usuário (ramais/filas/troncos) + patches em Recordings/CDR |
-| 2 | [`call_monitoring/`](call_monitoring/) | Painel Call Monitoring + plugin de visibilidade + ChanSpy |
-| 3 | [`campaign_out/`](campaign_out/) | Campanha de saída, tabulação, upload de planilha, agent guard |
-| 4 | [`dialer/`](dialer/) | Ajustes do discador (`retry_after`, pause sem agente, etc.) |
-| 5 | [`webphone_webrtc/`](webphone_webrtc/) | Webphone WebRTC dentro do painel do agente |
-
-## Instalação rápida (tudo)
+### Exemplos
 
 ```bash
 cd /usr/src
-git clone <URL_DO_REPO> callsell-modulos
-cd callsell-modulos
-chmod +x install-all.sh */install.sh
-./install-all.sh
+git clone git@github.com:Gabrielvix/callsell-discador-modulos.git
+cd callsell-discador-modulos
+
+# Só campanha + tabulação + planilha (+ cron do guard)
+cd campaign_out && ./install.sh --with-cron
+
+# Discador (depende das colunas da campanha — instale campaign_out antes)
+cd ../dialer && ./install.sh
+
+# Webphone no painel do agente
+cd ../webphone_webrtc && ./install.sh
+
+# Painel de monitoramento
+cd ../call_monitoring && ./install.sh
 ```
 
-Ou módulo a módulo:
+Extras opcionais do `campaign_out`:
 
 ```bash
-cd /usr/src/callsell-modulos/campaign_out && ./install.sh
+./install.sh                  # módulo + schema (não mexe cron/dialplan)
+./install.sh --with-cron      # + agent guard no crontab
+./install.sh --with-amd       # + contexto Asterisk [campaign-amd]
+./install.sh --all-extras     # cron + amd
+./install.sh --skip-schema    # só arquivos (PHP ainda migra ao abrir)
 ```
+
+## Instalação completa (opcional)
+
+Só para servidor espelho / lab. **Pede confirmação** e ainda assim permite filtrar:
+
+```bash
+./install-all.sh                              # pergunta antes
+./install-all.sh --yes --only campaign_out,dialer --with-cron
+./install-all.sh --yes --with-cron --with-amd # tudo + extras
+```
+
+## Ordem sugerida (se for usar o conjunto callcenter)
+
+1. `campaign_out` (schema)
+2. `dialer`
+3. `webphone_webrtc` (console + tabulação + softphone)
+4. `user_permissions` e/ou `call_monitoring` (se precisar painel/ACL)
+
+## Segurança / não quebrar produção
+
+- Todo `install.sh` gera backup em `/var/backups/callsell-*`
+- Schema MySQL só **ADD** colunas/tabelas se faltarem (não dropa dados)
+- Cron só é criado se ainda não existir entrada do guard
+- AMD só entra com `--with-amd` e **não sobrescreve** `[campaign-amd]` custom do cliente
+- `dialer` **não sobrescreve** `dialerd.conf` existente
+- `install-all.sh` não é obrigatório
 
 ## Origem neste servidor
 
-Snapshot gerado a partir de:
-
-- `/var/www/html/modules/control_panel`
-- `/var/www/html/modules/campaign_out`
-- `/var/www/html/modules/agent_console` (+ `webphone/`)
-- `/var/www/html/modules/userlist/plugins/panel_visibility`
-- `/opt/issabel/dialer` (fontes PHP customizadas)
-
-## Notas
-
-- Credenciais padrão Issabel (`asterisk`/`asterisk` em DSN e `dialerd.conf`) podem precisar de ajuste local.
-- `campaign_out` e `dialer` devem ser instalados juntos para as melhorias de autodial.
-- Após `dialer`, reinicie o serviço do discador.
-- Após `webphone_webrtc`, o agente precisa de ramal PJSIP com secret válido e WSS/HTTPS.
+Snapshot de `/var/www/html/modules/{control_panel,campaign_out,agent_console}`, plugin `panel_visibility` e `/opt/issabel/dialer`.

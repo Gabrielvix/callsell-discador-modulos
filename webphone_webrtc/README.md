@@ -1,3 +1,5 @@
+> Módulo **independente**: instale só se o cliente for usar. Não depende de `install-all.sh`.
+
 # Webphone WebRTC no painel do Call Center
 
 Integra o softphone WebRTC (JsSIP) dentro do **Agent Console**:

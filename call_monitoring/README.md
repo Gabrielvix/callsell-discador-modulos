@@ -1,3 +1,5 @@
+> Módulo **independente**: instale só se o cliente for usar. Não depende de `install-all.sh`.
+
 # Call Monitoring (Issabel 5)
 
 Instalador completo do painel **Call Monitoring** (`control_panel`) na versão Callsell atual, incluindo:
