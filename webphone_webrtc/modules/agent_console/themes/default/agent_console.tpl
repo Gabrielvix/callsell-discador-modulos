@@ -67,9 +67,6 @@
 	        <button id="btn_transfer" class="issabel-callcenter-boton-activo" >{$BTN_TRANSFER}</button>
             <button id="btn_agendar_llamada" {if $CALLINFO_CALLTYPE != 'outgoing'}disabled="disabled"{/if}>{$BTN_AGENDAR_LLAMADA}</button>
 	        <button id="btn_guardar_formularios">{$BTN_GUARDAR_FORMULARIOS}</button>
-{if $VIVO_VIABILIDADE_ENABLED}
-	        <button id="btn_vivo_encerrar_sessao" type="button">{$BTN_VIVO_ENCERRAR_SESSAO}</button>
-{/if}
 {if $BTN_VTIGERCRM}
 	        <button id="btn_vtigercrm" class="issabel-callcenter-boton-activo">{$BTN_VTIGERCRM}</button>
 {/if}
@@ -131,7 +128,7 @@
                         </div>
                         <div class="ui-layout-center">
                             <fieldset class="ui-widget-content ui-corner-all cc-panel cc-panel-form">
-                                <legend><b>{if $VIVO_VIABILIDADE_ENABLED}Viabilidade Vivo{else}{$TAB_LLAMADA_FORM}{/if}</b></legend>
+                                <legend><b>{$TAB_LLAMADA_FORM}</b></legend>
                                 <div id="issabel-callcenter-llamada-form">{$CONTENIDO_LLAMADA_FORMULARIO}</div>
                             </fieldset>
                         </div>
@@ -283,13 +280,6 @@
         </table>
     </form>
 </div>
-{if $VIVO_VIABILIDADE_ENABLED}
-<div id="cc-vivovendas-login-dialog" title="Vivo Vendas - Login" style="display:none;">
-    <p id="cc-vivovendas-login-message" class="cc-vivovendas-login-message">
-        Para consultar a viabilidade de link Vivo, conecte-se ao Vivo Vendas.
-    </p>
-</div>
-{/if}
 <div id="issabel-callcenter-disposition" title="{$TITLE_CALL_DISPOSITION|escape:"html"}">
     <div id="issabel-callcenter-disposition-error" class="ui-state-error ui-corner-all" style="display:none;">
         <p><span class="ui-icon ui-icon-alert" style="float:left;margin-right:.3em;"></span>

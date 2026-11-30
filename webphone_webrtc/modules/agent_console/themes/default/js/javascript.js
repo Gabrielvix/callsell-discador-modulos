@@ -65,13 +65,6 @@ var refreshCallPanelTimer = null;
 var refreshCallPanelAttempts = 0;
 var syncPendingCall = false;
 var REFRESH_CALL_PANEL_MAX_ATTEMPTS = 25;
-var vivoViabilidadeEnabled = false;
-
-function isVivoViabilidadeAtiva()
-{
-	return vivoViabilidadeEnabled && typeof VivoVendas !== 'undefined';
-}
-
 $(document).ready(function() {
     $('#issabel-callcenter-error-message').hide();
     $('#issabel-callcenter-info-message').hide();
@@ -391,7 +384,6 @@ function initialize_client_state(nuevoEstado)
 	estadoCliente.call_seq = nuevoEstado.call_seq || null;
 	estadoCliente.panel_loaded = !!nuevoEstado.panel_loaded;
 	estadoCliente.waitingcall = nuevoEstado.waitingcall;
-	vivoViabilidadeEnabled = !!nuevoEstado.vivo_viabilidade_enabled;
 	if (nuevoEstado.search_campaign_ids) {
 		contactSearchCampaignIds = nuevoEstado.search_campaign_ids;
 	}
@@ -403,10 +395,6 @@ function initialize_client_state(nuevoEstado)
     abrir_url_externo3(nuevoEstado.urlopentype3, nuevoEstado.url3, nuevoEstado.urldescription3);
     abrir_url_externo2(nuevoEstado.urlopentype2, nuevoEstado.url2, nuevoEstado.urldescription2);
     abrir_url_externo(nuevoEstado.urlopentype, nuevoEstado.url, nuevoEstado.urldescription);
-
-    if (isVivoViabilidadeAtiva() && nuevoEstado.agent_extension) {
-        VivoVendas.init(nuevoEstado.agent_extension);
-    }
 }
 
 // Inicializar el cronómetro con el valor de segundos indicado
@@ -466,12 +454,6 @@ function apply_ui_styles(uidata)
     if (!uidata.can_save_formdata) {
         $('#btn_guardar_formularios').button('disable');
     }
-    if (uidata.vivo_viabilidade_enabled) {
-        vivoViabilidadeEnabled = true;
-        $('#btn_guardar_formularios').hide();
-        if ($('#btn_vivo_encerrar_sessao').length) {
-            $('#btn_vivo_encerrar_sessao').button();
-        }
     }
     schedule_call_error_msg_missing_date = uidata.schedule_call_error_msg_missing_date;
     $('#issabel-callcenter-seleccion-break').dialog({
@@ -1080,10 +1062,6 @@ function do_logout()
 {
     stop_agent_console_polling();
 
-    if (isVivoViabilidadeAtiva()) {
-        VivoVendas.onAgentLogout();
-    }
-
     $.post('index.php?menu=' + module_name + '&rawmode=yes', {
 		menu:		module_name,
 		rawmode:	'yes',
@@ -1538,15 +1516,11 @@ function aplicar_panel_llamada(datos)
 	$('#issabel-callcenter-llamada-script')
 		.empty()
 		.append(datos.llamada_script || '');
-	// Área Formulários reservada para viabilidade Vivo (dados vêm de Informações).
-	if (isVivoViabilidadeAtiva() && VivoVendas.prepareFormArea) {
-		VivoVendas.prepareFormArea();
-	} else {
-		$('#issabel-callcenter-llamada-form')
-			.empty()
-			.append(datos.llamada_formulario || '');
-		apply_form_styles();
-	}
+	// Formulário / atributos da planilha (sem integração Vivo neste pacote)
+	$('#issabel-callcenter-llamada-form')
+		.empty()
+		.append(datos.llamada_formulario || '');
+	apply_form_styles();
 	$('#llamada_entrante_contacto_telefono, #llamada_saliente_contacto_telefono')
 		.text(datos.txt_contacto_telefono || '');
 
@@ -1568,10 +1542,6 @@ function aplicar_panel_llamada(datos)
 			$('#issabel-callcenter-llamada-paneles').layout('resizeAll');
 			$('#issabel-callcenter-llamada-paneles-izq').layout('resizeAll');
 		} catch (e) { /* layout pode não estar inicializado */ }
-	}
-
-	if (isVivoViabilidadeAtiva()) {
-		setTimeout(function() { VivoVendas.onCallPanelUpdated(datos); }, 150);
 	}
 
 	return painel_tem_conteudo(datos);
@@ -1733,9 +1703,6 @@ function manejarRespuestaStatus(respuesta)
 			}
 
 		    $('#btn_guardar_formularios').button('enable');
-            if (isVivoViabilidadeAtiva()) {
-                $('#btn_guardar_formularios').hide();
-            }
             if (!respuesta[i].urlopentype3){
                 respuesta[i].urlopentype3 = "DELETE";
             }
@@ -1783,9 +1750,6 @@ function manejarRespuestaStatus(respuesta)
 
 	        // Vaciar las áreas para la llamada
 			limpiar_panel_llamada();
-            if (isVivoViabilidadeAtiva()) {
-                VivoVendas.onCallEnded();
-            }
             set_webphone_incoming_state(false);
             close_contact_lookup_modal();
 			break;

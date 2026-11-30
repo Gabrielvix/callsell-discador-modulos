@@ -1,44 +1,55 @@
+# Webphone WebRTC no painel do Call Center (Agent Console)
+
 > Módulo **independente**: instale só se o cliente for usar. Não depende de `install-all.sh`.
 
-# Webphone WebRTC no painel do Call Center
+Entrega o **Agent Console** com:
 
-Integra o softphone WebRTC (JsSIP) dentro do **Agent Console**:
+- Softphone WebRTC (JsSIP) embutido (drawer/FAB)
+- Dados do contato vindos da **planilha/campanha** (informações + formulário)
+- **Tabulação** vinculada ao atendimento da chamada (`getdispositions` / `savedisposition`)
+- Busca de contato por telefone
 
-- Drawer/FAB no painel do agente
-- Config automática a partir do ramal PJSIP do login
-- Build React pronto em `modules/agent_console/webphone/`
-- Fonte React em `src/` (opcional, para rebuild)
+**Não inclui** integração Vivo Vendas / viabilidade (removida deste pacote para outros clientes).
+
+## Dependências recomendadas
+
+| Necessidade | Instale também |
+|-------------|----------------|
+| Schema/tabulação no banco | `../campaign_out` |
+| Reciclar por status/tabulação | `../reciclar` |
+| Autodial retry/pausa | `../dialer` |
 
 ## Requisitos
 
-- HTTPS no Issabel (browser exige getUserMedia/WSS seguro)
-- Asterisk com PJSIP + WebSocket (`wss`) habilitado
+- HTTPS no Issabel
+- Asterisk PJSIP + WebSocket (`wss`)
 - Ramal do agente com secret PJSIP válido
-- Ideal: `campaign_out` já instalado (tabulação no mesmo painel)
 
 ## Instalação
 
 ```bash
-cd /usr/src/callsell-modulos/webphone_webrtc
+cd /usr/src/callsell-modulos/campaign_out && ./install.sh   # tabulação/schema
+cd ../webphone_webrtc
 chmod +x install.sh
 ./install.sh
 ```
 
-O instalador substitui o módulo `agent_console` completo (com pasta `webphone/`).
+Substitui somente `modules/agent_console` (com pasta `webphone/`).  
+Não altera dialer, `campaign_out` nem `/reciclar`.
 
 ## Uso
 
-1. Call Center → Agent Console
-2. Login com o agente/ramal
-3. Abrir o ícone do telefone na borda do painel
+1. Call Center → Agent Console  
+2. Login com agente/ramal  
+3. Softphone na borda do painel  
+4. Em chamada: dados da planilha + classificação (tabulação)
 
 ## Rebuild do frontend (opcional)
 
 ```bash
-cd /usr/src/callsell-modulos/webphone_webrtc/src
-npm install
-npm run build
-# copie build/ para modules/agent_console/webphone/ e rode install.sh de novo
+cd src
+npm install && npm run build
+# copie build/ → modules/agent_console/webphone/ e rode install.sh
 ```
 
 ## Estrutura
@@ -46,6 +57,6 @@ npm run build
 ```
 webphone_webrtc/
 ├── install.sh
-├── modules/agent_console/   # módulo + build webphone
+├── modules/agent_console/   # console + webphone + tabulação
 └── src/                     # fonte React (sem node_modules)
 ```

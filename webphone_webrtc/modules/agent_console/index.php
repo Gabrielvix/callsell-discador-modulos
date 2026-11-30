@@ -704,20 +704,12 @@ function _agent_console_normalizarLinkstart($linkstart)
     return $timestamp ? date('Y-m-d H:i:s', $timestamp) : (string)$linkstart;
 }
 
-/** Viabilidade Vivo — desativar globalmente alterando para FALSE. */
-define('AGENT_CONSOLE_VIVO_VIABILIDADE_ATIVO', TRUE);
+/** Pacote Callsell: integração Vivo Vendas removida. Mantido desligado. */
+define('AGENT_CONSOLE_VIVO_VIABILIDADE_ATIVO', FALSE);
 
 function _agent_console_vivoViabilidadeHabilitada($extension)
 {
-    if (!AGENT_CONSOLE_VIVO_VIABILIDADE_ATIVO) {
-        return FALSE;
-    }
-
-    if (is_null($extension) || $extension === '') {
-        return FALSE;
-    }
-
-    return preg_replace('/\D/', '', (string)$extension) !== '';
+    return FALSE;
 }
 
 function _agent_console_aplicarCacheBustAssets($smarty, $module_name)
@@ -729,7 +721,6 @@ function _agent_console_aplicarCacheBustAssets($smarty, $module_name)
 
     $assets = array(
         "modules/$module_name/themes/default/js/javascript.js",
-        "modules/$module_name/themes/default/js/vivovendas-viabilidade.js",
         "modules/$module_name/themes/default/css/issabel-callcenter.css",
     );
 
@@ -752,23 +743,6 @@ function _agent_console_aplicarCacheBustAssets($smarty, $module_name)
         }
     }
     unset($item);
-
-    $vivoJs = "modules/$module_name/themes/default/js/vivovendas-viabilidade.js";
-    $vivoPath = '/var/www/html/' . ltrim($vivoJs, '/');
-    $alreadyListed = false;
-    foreach ($lista as $item) {
-        if (is_array($item) && !empty($item[1]) && strpos($item[1], 'vivovendas-viabilidade.js') !== FALSE) {
-            $alreadyListed = true;
-            break;
-        }
-    }
-    $sExtension = isset($_SESSION['callcenter']['extension'])
-        ? $_SESSION['callcenter']['extension'] : '';
-    if (_agent_console_vivoViabilidadeHabilitada($sExtension)
-        && !$alreadyListed && file_exists($vivoPath)) {
-        $lista[] = array('js', $vivoJs . '?v=' . filemtime($vivoPath));
-    }
-
     $smarty->assign('LISTA_JQUERY_CSS', $lista);
 }
 
@@ -1387,7 +1361,6 @@ function construirRespuesta_callprefetch($smarty, $sDirLocalPlantillas, $oPaloCo
     @session_start();
     $callSeq = isset($_SESSION['callcenter']['active_call_seq'])
         ? (int)$_SESSION['callcenter']['active_call_seq'] : 0;
-    $vivoEndereco = _agent_console_extrairEnderecoViabilidade($infoLlamada);
 
     return array(
         'event'                 =>  'callprefetch',
@@ -1398,8 +1371,8 @@ function construirRespuesta_callprefetch($smarty, $sDirLocalPlantillas, $oPaloCo
         'call_seq'              =>  $callSeq,
         'txt_contacto_telefono' =>  $infoLlamada['phone'],
         'txt_contacto_nombres'  =>  $sNombreCliente,
-        'vivo_cep'              =>  $vivoEndereco['cep'],
-        'vivo_numero'           =>  $vivoEndereco['numero'],
+        'vivo_cep'              =>  '',
+        'vivo_numero'           =>  '',
         'llamada_informacion'   =>  _manejarSesionActiva_HTML_generarInformacion(
             $smarty, $sDirLocalPlantillas, $infoLlamada, $infoCampania),
         'llamada_formulario'    =>  _manejarSesionActiva_HTML_generarFormulario(
@@ -1469,7 +1442,6 @@ function manejarSesionActiva_HTML($module_name, $smarty, $sDirLocalPlantillas, $
         'CALLINFO_CALLTYPE'             =>  '',
         'BTN_HOLD'                      =>  $estado['onhold'] ? _tr('End Hold') : _tr('Hold'),
         'BTN_GUARDAR_FORMULARIOS'       =>  _tr('Save data'),
-        'BTN_VIVO_ENCERRAR_SESSAO'      =>  'Encerrar sessão Vivo',
         'LBL_SEARCH_CONTACT'            =>  _tr('Search contact'),
         'LBL_SEARCH_CONTACT_PLACEHOLDER'=>  _tr('Phone number...'),
         'BTN_SEARCH_CONTACT'            =>  _tr('Search'),
@@ -1503,11 +1475,10 @@ function manejarSesionActiva_HTML($module_name, $smarty, $sDirLocalPlantillas, $
         'search_campaign_ids' => $searchCampaignIds,
         'agent_extension'   =>  isset($_SESSION['callcenter']['extension'])
             ? (string)$_SESSION['callcenter']['extension'] : '',
-        'vivo_viabilidade_enabled' =>  _agent_console_vivoViabilidadeHabilitada(
-            isset($_SESSION['callcenter']['extension']) ? $_SESSION['callcenter']['extension'] : ''),
+        'vivo_viabilidade_enabled'  =>  FALSE,
     );
 
-    $smarty->assign('VIVO_VIABILIDADE_ENABLED', $estadoInicial['vivo_viabilidade_enabled']);
+    $smarty->assign('VIVO_VIABILIDADE_ENABLED', FALSE);
 
     // Decidir estado del break a mostrar
     if (!is_null($estado['pauseinfo'])) {
@@ -1681,7 +1652,7 @@ function manejarSesionActiva_HTML($module_name, $smarty, $sDirLocalPlantillas, $
             'no_call'                   =>  $bInactivarBotonColgar,
             'can_confirm_contact'       =>  (isset($infoLlamada['matching_contacts']) && (count($infoLlamada['matching_contacts']) > 1)),
             'can_save_formdata'         =>  !is_null($_SESSION['callcenter']['ultimo_calltype']),
-            'vivo_viabilidade_enabled'  =>  $estadoInicial['vivo_viabilidade_enabled'],
+            'vivo_viabilidade_enabled'  =>  FALSE,
             'contact_search'            =>  array(
                 'min_digits'        =>  _tr('Enter at least 4 digits to search'),
                 'searching'         =>  _tr('Searching contact...'),
@@ -2772,7 +2743,6 @@ function construirRespuesta_agentlinked($smarty, $sDirLocalPlantillas,
 
     // Fecha completa de la llamada
     $iDuracionLlamada = time() - strtotime($callinfo['linkstart']);
-    $vivoEndereco = _agent_console_extrairEnderecoViabilidade($infoLlamada);
 
     // La consola empezó a atender a una llamada
     $registroCambio = array(
@@ -2787,8 +2757,8 @@ function construirRespuesta_agentlinked($smarty, $sDirLocalPlantillas,
         'call_seq'              =>  isset($_SESSION['callcenter']['active_call_seq'])
             ? (int)$_SESSION['callcenter']['active_call_seq'] : 0,
         'txt_contacto_telefono' =>  $callinfo['callnumber'],
-        'vivo_cep'              =>  $vivoEndereco['cep'],
-        'vivo_numero'           =>  $vivoEndereco['numero'],
+        'vivo_cep'              =>  '',
+        'vivo_numero'           =>  '',
         'cronometro'            =>  sprintf('%02d:%02d:%02d', ($iDuracionLlamada - ($iDuracionLlamada % 3600)) / 3600, (($iDuracionLlamada - ($iDuracionLlamada % 60)) / 60) % 60, $iDuracionLlamada % 60),
         'llamada_informacion'   =>  _manejarSesionActiva_HTML_generarInformacion($smarty, $sDirLocalPlantillas, $infoLlamada, $infoCampania),
         'llamada_formulario'    =>  _manejarSesionActiva_HTML_generarFormulario($smarty, $sDirLocalPlantillas, $infoLlamada, $infoCampania),
