@@ -11,6 +11,7 @@ Cada pasta é **independente**. Instale só o que o cliente vai usar — evita m
 | [`user_permissions/`](user_permissions/) | Precisa filtrar ramais/filas/CDR por usuário | Patches em `monitoring` e `cdrreport` |
 | [`call_monitoring/`](call_monitoring/) | Painel operador + ChanSpy | Inclui plugin de visibilidade + dialplan `#777/#770` |
 | [`campaign_out/`](campaign_out/) | Campanha saída, tabulação, upload planilha | Schema MySQL idempotente; cron/AMD são **opt-in** |
+| [`reciclar/`](reciclar/) | App de reciclagem por status/tabulação | Depende de `campaign_out`; só copia `/reciclar` |
 | [`dialer/`](dialer/) | Autodial com retry/pausa sem agente | Preserva `dialerd.conf`; reinicia discador |
 | [`webphone_webrtc/`](webphone_webrtc/) | Softphone no Agent Console | Substitui `agent_console`; exige HTTPS + WSS |
 
@@ -23,6 +24,9 @@ cd callsell-discador-modulos
 
 # Só campanha + tabulação + planilha (+ cron do guard)
 cd campaign_out && ./install.sh --with-cron
+
+# App Reciclar (ícone na lista de campanhas)
+cd ../reciclar && ./install.sh
 
 # Discador (depende das colunas da campanha — instale campaign_out antes)
 cd ../dialer && ./install.sh
@@ -57,9 +61,10 @@ Só para servidor espelho / lab. **Pede confirmação** e ainda assim permite fi
 ## Ordem sugerida (se for usar o conjunto callcenter)
 
 1. `campaign_out` (schema)
-2. `dialer`
-3. `webphone_webrtc` (console + tabulação + softphone)
-4. `user_permissions` e/ou `call_monitoring` (se precisar painel/ACL)
+2. `reciclar` (se for reciclar por tabulação)
+3. `dialer`
+4. `webphone_webrtc` (console + tabulação + softphone)
+5. `user_permissions` e/ou `call_monitoring` (se precisar painel/ACL)
 
 ## Segurança / não quebrar produção
 

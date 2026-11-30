@@ -26,6 +26,7 @@ ALL_MODULES=(
   user_permissions
   call_monitoring
   campaign_out
+  reciclar
   dialer
   webphone_webrtc
 )

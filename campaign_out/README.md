@@ -40,6 +40,7 @@ chmod +x install.sh
 
 | Necessidade | Instale também |
 |-------------|----------------|
+| Reciclar contatos por status/tabulação | `../reciclar` |
 | Autodial com retry/pausa | `../dialer` |
 | Softphone + UI de tabulação no agente | `../webphone_webrtc` |
 
