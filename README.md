@@ -13,7 +13,7 @@ Cada pasta é **independente**. Instale só o que o cliente vai usar — evita m
 | [`campaign_out/`](campaign_out/) | Campanha saída, tabulação, upload planilha | Schema MySQL idempotente; cron/AMD são **opt-in** |
 | [`reciclar/`](reciclar/) | App de reciclagem por status/tabulação | Depende de `campaign_out`; só copia `/reciclar` |
 | [`dialer/`](dialer/) | Autodial com retry/pausa sem agente | Preserva `dialerd.conf`; reinicia discador |
-| [`webphone_webrtc/`](webphone_webrtc/) | Softphone no Agent Console | Substitui `agent_console`; exige HTTPS + WSS |
+| [`webphone_webrtc/`](webphone_webrtc/) | Softphone + planilha + tabulação no Agent Console | Sem integração Vivo; exige HTTPS + WSS |
 
 ### Exemplos
 
